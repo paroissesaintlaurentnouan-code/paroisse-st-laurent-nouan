@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organigramme — Secteur pastoral de Saint Laurent-Nouan</title>
+<meta name="description" content="Qui fait quoi dans le secteur pastoral de Saint Laurent-Nouan : prêtre, diacres, conseils et services paroissiaux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<!--
+  ============================================================
+  MODE D'EMPLOI
+  - Chaque service est un bloc <div class="service"> ... </div>.
+  - Pour ajouter une personne : ajoutez une ligne <li>Prénom Nom</li>.
+  - Pour ajouter un service : copiez-collez un bloc « service » entier.
+  ============================================================
+-->
+<style>
+  :root{
+    --fond:#FBF8F2;
+    --carte:#FFFFFF;
+    --encre:#1F2430;
+    --doux:#585D69;
+    --accent:#7A2E3A;
+    --accent-fonce:#561E28;
+    --accent-clair:#F4E9EA;
+    --trait:#E4DDD0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--fond);color:var(--encre);
+    font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.6;
+  }
+  a{color:var(--accent)}
+  a:hover{color:var(--accent-fonce)}
+  .conteneur{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* En-tête (identique à l'accueil) */
+  header{background:var(--carte);border-bottom:1px solid var(--trait)}
+  .entete{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+  .marque{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--encre)}
+  .marque img{flex-shrink:0;width:60px;height:60px;border-radius:12px;object-fit:cover;box-shadow:0 0 0 1px var(--trait)}
+  .marque strong{display:block;font-family:"Cormorant Garamond",serif;font-size:25px;line-height:1.1}
+  .marque span{display:block;font-size:14px;color:var(--doux)}
+  nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}
+  nav a{display:inline-block;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600;color:var(--encre)}
+  nav a:hover,nav a[aria-current="page"]{background:var(--accent-clair);color:var(--accent)}
+
+  h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(36px,6vw,54px);line-height:1.1;margin:0 0 12px;text-wrap:balance}
+  h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(28px,4vw,36px);line-height:1.15;margin:0 0 6px}
+  .intro{padding:52px 0 28px;text-align:center}
+  .intro p{max-width:640px;margin:0 auto;color:#343946;font-size:19px;text-wrap:pretty}
+
+  /* Arbre du haut */
+  .arbre{display:flex;flex-direction:column;align-items:center;padding:12px 0 8px}
+  .noeud{background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px 22px;text-align:center}
+  .noeud .role{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+  .noeud .nom{display:block;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;line-height:1.2}
+  .noeud.principal{border:2px solid var(--accent);padding:18px 30px}
+  .noeud.principal .nom{font-size:30px}
+  .lien{width:2px;height:28px;background:var(--accent)}
+  .rangee{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;padding-top:28px}
+  .rangee::before{content:"";position:absolute;top:0;left:16%;right:16%;height:2px;background:var(--accent)}
+  .rangee > .noeud{position:relative}
+  .rangee > .noeud::before{content:"";position:absolute;top:-28px;left:50%;width:2px;height:28px;background:var(--accent)}
+
+  /* Conseils */
+  .conseils{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+
+  /* Pôles */
+  section{padding:40px 0 8px}
+  .pole-tete{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--accent)}
+  .pole-tete svg{flex-shrink:0}
+  .pole-tete p{margin:0;color:var(--doux);font-size:16px}
+  .services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .service{background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:18px 20px}
+  .service h3{font-size:19px;margin:0 0 8px;line-height:1.3}
+  .service h4{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--doux);margin:12px 0 4px}
+  .service h4:first-of-type{margin-top:4px}
+  .service ul{list-style:none;margin:0;padding:0}
+  .service li{padding:3px 0}
+  .service li small{color:var(--doux);font-size:15px}
+  .service .precision{font-size:15px;color:var(--doux);margin:-4px 0 8px}
+
+  .appel{margin:48px 0 0;background:var(--accent-clair);border:1px solid #E3CACD;border-radius:16px;padding:24px 26px;text-align:center}
+  .appel p{margin:6px auto 0;max-width:620px}
+
+  footer{border-top:1px solid var(--trait);padding:28px 0;margin-top:56px;color:var(--doux);font-size:15px;text-align:center}
+  footer p{margin:0 0 4px}
+
+  @media (max-width:860px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:600px){
+    .services,.conseils{grid-template-columns:1fr}
+    .rangee{flex-direction:column;align-items:center;padding-top:0}
+    .rangee::before{display:none}
+    .rangee > .noeud::before{display:none}
+    .rangee > .noeud{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="entete conteneur">
+    <a class="marque" href="index.html">
+      <img src="data:image/jpeg;base64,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" width="60" height="60" alt="L'église Saint-Laurent de Saint-Laurent-Nouan">
+      <div>
+        <strong>Secteur pastoral de Saint Laurent-Nouan</strong>
+        <span>Diocèse de Blois</span>
+      </div>
+    </a>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#horaires">Horaires</a></li>
+        <li><a href="organigramme.html" aria-current="page">Organigramme</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="conteneur">
+
+  <div class="intro">
+    <h1>Qui fait quoi dans la paroisse ?</h1>
+    <p>La vie du secteur repose sur de nombreux bénévoles. Voici les personnes engagées dans les différents services, pour savoir à qui vous adresser.</p>
+  </div>
+
+  <!-- ===================== PRÊTRE ET DIACRES ===================== -->
+  <div class="arbre">
+    <div class="noeud principal"><span class="role">Prêtre du secteur</span><span class="nom">Père Jean-Eudes Renault</span></div>
+    <div class="lien"></div>
+    <div class="rangee">
+      <div class="noeud"><span class="role">Diacre</span><span class="nom">Laurent d'Azémar</span></div>
+      <div class="noeud"><span class="role">Diacre</span><span class="nom">Pierre-Olivier Ngirishya</span></div>
+      <div class="noeud"><span class="role">Diacre</span><span class="nom">François Perronnet</span></div>
+    </div>
+  </div>
+
+  <!-- ===================== CONSEILS ===================== -->
+  <div class="conseils">
+    <div class="service">
+      <h3>Conseil pastoral</h3>
+      <h4>Membres de droit</h4>
+      <ul>
+        <li>Père Jean-Eudes Renault</li>
+        <li>Diacre Laurent d'Azémar</li>
+        <li>Diacre Pierre-Olivier Ngirishya</li>
+        <li>Diacre François Perronnet</li>
+      </ul>
+      <h4>Membres</h4>
+      <ul>
+        <li>Michèle Poulain <small>(secrétaire)</small></li>
+        <li>Micheline et Gérard Aubert</li>
+        <li>Bénédicte Darroux</li>
+        <li>Isabelle Dalaigre</li>
+        <li>Marie-Laure Gardy</li>
+        <li>Nicole Gervaise</li>
+        <li>Pascale Hédon</li>
+        <li>Françoise Pérot</li>
+        <li>Séverine Perronnet</li>
+        <li>Jacques Quartier</li>
+        <li>Isabelle Verlaet</li>
+        <li>Olivier Verlaet</li>
+      </ul>
+    </div>
+    <div class="service">
+      <h3>Conseil économique</h3>
+      <ul>
+        <li>Père Jean-Eudes Renault</li>
+        <li>Philippe Darroux</li>
+        <li>Dominique Gardy</li>
+        <li>Nicole Gervaise</li>
+        <li>Patrick Hédon</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== LITURGIE ===================== -->
+  <section id="liturgie">
+    <div class="pole-tete">
+      <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 20 H31 V44 H17 Z M24 3 C29 9 29 14 24 17 C19 14 19 9 24 3 Z M24 17 V20 M12 44 H36" fill="none" stroke="#7A2E3A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <div><h2>Liturgie et prière</h2><p>Préparer et animer les célébrations.</p></div>
+    </div>
+    <div class="services">
+      <div class="service">
+        <h3>Préparation liturgique</h3>
+        <ul><li>François Perronnet</li><li>Michèle Poulain</li></ul>
+      </div>
+      <div class="service">
+        <h3>Au service de l'autel</h3>
+        <h4>Clergé</h4>
+        <ul><li>Père Jean-Eudes Renault</li><li>Diacre Laurent d'Azémar</li><li>Diacre Pierre-Olivier Ngirishya</li><li>Diacre François Perronnet</li></ul>
+        <h4>Servants d'autel</h4>
+        <ul><li>Axel Verlaet</li><li>Gauthier</li><li>Marceau Gourdon Morel <small>(Dhuizon)</small></li></ul>
+      </div>
+      <div class="service">
+        <h3>Ministres extraordinaires de l'Eucharistie</h3>
+        <ul><li>Michèle Poulain</li><li>Isabelle Dalaigre</li></ul>
+      </div>
+      <div class="service">
+        <h3>Chorale Saint-Laurent</h3>
+        <ul>
+          <li>Pascale Hédon <small>(maître de chœur, organiste)</small></li>
+          <li>Patrick Hédon <small>(animation)</small></li>
+          <li>Julien Pérot <small>(organiste)</small></li>
+          <li>Hervé Vigne <small>(organiste)</small></li>
+          <li>Odile et Pierre-Olivier Ngirishya</li>
+          <li>René-Paul Flamme</li>
+          <li>Françoise Pérot</li>
+          <li>Michèle Poulain</li>
+        </ul>
+        <h4>Occasionnellement</h4>
+        <ul><li>Éric, Marianne et Gabriel Ninin</li><li>Flavien Sausset</li></ul>
+      </div>
+      <div class="service">
+        <h3>Chorale de Dhuizon</h3>
+        <ul>
+          <li>Flavien Sausset <small>(maître de chœur)</small></li>
+          <li>Hervé <small>(organiste)</small></li>
+          <li>Justin Pérot <small>(organiste)</small></li>
+          <li>Françoise Pérot</li>
+          <li>Marie Sausset</li>
+        </ul>
+      </div>
+      <div class="service">
+        <h3>Fleurissement</h3>
+        <p class="precision">Église Saint-Laurent</p>
+        <ul>
+          <li>Pascale Hédon</li>
+          <li>Odile Ngirishya</li>
+          <li>Isabelle Verlaet</li>
+          <li>Françoise Pérot <small>(Saint-Laurent et Dhuizon)</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SACREMENTS ===================== -->
+  <section id="sacrements">
+    <div class="pole-tete">
+      <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42 C10 32 4 24 4 16 C4 9 10 5 15 5 C19 5 22 7 24 10 C26 7 29 5 33 5 C38 5 44 9 44 16 C44 24 38 32 24 42 Z" fill="none" stroke="#7A2E3A" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <div><h2>Sacrements et grandes étapes de la vie</h2><p>Baptême, mariage, funérailles.</p></div>
+    </div>
+    <div class="services">
+      <div class="service">
+        <h3>Préparation au baptême des petits enfants</h3>
+        <p class="precision">Rencontre avec les parents</p>
+        <ul><li>Père Jean-Eudes Renault</li><li>Diacre Laurent d'Azémar</li></ul>
+        <h4>Accompagnement après le baptême</h4>
+        <ul><li>Bénédicte Darroux</li><li>Marie-Laure Gardy</li><li>Françoise Pérot</li></ul>
+      </div>
+      <div class="service">
+        <h3>Préparation au mariage</h3>
+        <ul><li>Père Jean-Eudes Renault</li><li>Diacre Laurent d'Azémar</li></ul>
+        <h4>Week-end de préparation (doyenné)</h4>
+        <ul><li>François et Séverine Perronnet</li></ul>
+      </div>
+      <div class="service">
+        <h3>Équipe funérailles</h3>
+        <ul><li>Françoise Pérot</li><li>Michèle Poulain</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ANNONCE DE LA FOI ===================== -->
+  <section id="catechese">
+    <div class="pole-tete">
+      <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12 C18 8 10 8 5 10 V38 C10 36 18 36 24 40 C30 36 38 36 43 38 V10 C38 8 30 8 24 12 Z M24 12 V40" fill="none" stroke="#7A2E3A" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <div><h2>Catéchèse et aumôneries</h2><p>Découvrir et approfondir la foi, à tout âge.</p></div>
+    </div>
+    <div class="services">
+      <div class="service">
+        <h3>Catéchèse des enfants</h3>
+        <ul><li>Pascale Hédon</li><li>Séverine Perronnet</li></ul>
+        <h4>École Sainte-Thérèse</h4>
+        <ul><li>Père Jean-Eudes Renault</li></ul>
+      </div>
+      <div class="service">
+        <h3>Catéchuménat</h3>
+        <p class="precision">Adultes qui se préparent au baptême</p>
+        <ul><li>Hélène de Boissieux</li><li>Séverine Perronnet</li></ul>
+        <h4>Catéchèse des adultes</h4>
+        <ul><li>François Perronnet</li><li>Aurélie et Laurent d'Azémar</li></ul>
+      </div>
+      <div class="service">
+        <h3>Aumôneries</h3>
+        <h4>Collège et lycée</h4>
+        <ul><li>Isabelle Verlaet</li></ul>
+        <h4>Université</h4>
+        <ul><li>Hélène de Boissieux</li><li>Simon Verlaet</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SANTÉ ===================== -->
+  <section id="sante">
+    <div class="pole-tete">
+      <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><path d="M19 6 H29 V19 H42 V29 H29 V42 H19 V29 H6 V19 H19 Z" fill="none" stroke="#7A2E3A" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <div><h2>Pastorale de la santé</h2><p>Auprès des personnes âgées et malades.</p></div>
+    </div>
+    <div class="services">
+      <div class="service">
+        <h3>EHPAD Les Mésanges</h3>
+        <p class="precision">Messe une fois par mois et visites</p>
+        <ul><li>Père Jean-Eudes Renault</li><li>Séverine Perronnet</li><li>Michèle Poulain</li></ul>
+      </div>
+      <div class="service">
+        <h3>EHPAD Les Jardins d'Iroise</h3>
+        <p class="precision">Messe une fois par mois</p>
+        <ul><li>Père Jean-Eudes Renault</li><li>Florence <small>(animatrice de l'EHPAD)</small></li></ul>
+      </div>
+      <div class="service">
+        <h3>Pèlerinage des malades à Lourdes</h3>
+        <ul><li>Éric Cainne</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CLOCHERS ===================== -->
+  <section id="clochers">
+    <div class="pole-tete">
+      <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 C15 6 12 14 12 22 V31 L7 37 H41 L36 31 V22 C36 14 33 6 24 6 Z M19 37 C19 41 21 44 24 44 C27 44 29 41 29 37 M24 3 V6" fill="none" stroke="#7A2E3A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <div><h2>Dans nos clochers</h2><p>Les personnes relais dans chaque village.</p></div>
+    </div>
+    <div class="services">
+      <div class="service">
+        <h3>Responsables de clocher</h3>
+        <ul>
+          <li><b>Crouy-sur-Cosson</b> · Michèle Poulain</li>
+          <li><b>Dhuizon</b> · Françoise Pérot, Marie-Laure Gardy</li>
+          <li><b>La Ferté-Saint-Cyr</b> · Bénédicte Darroux</li>
+          <li><b>Nouan</b> · André et Roseline Segain</li>
+          <li><b>Thoury</b> · Michèle Poulain, Micheline Muselet</li>
+        </ul>
+      </div>
+      <div class="service">
+        <h3>Ouverture des églises</h3>
+        <ul>
+          <li><b>La Ferté-Saint-Cyr</b> · Isabelle Fullana</li>
+          <li><b>Dhuizon</b> · la boulangerie en face de l'église</li>
+          <li><b>Thoury</b> · Micheline Muselet</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="appel">
+    <h2>Envie de rendre service ?</h2>
+    <p>Chacun peut trouver sa place dans la vie de la paroisse, selon ses talents et son temps. Contactez-nous au <a href="tel:+33254877017">02 54 87 70 17</a> ou par courriel à <a href="mailto:paroissesaintlaurentnouan@gmail.com">paroissesaintlaurentnouan@gmail.com</a>.</p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="conteneur">
+    <p>Secteur pastoral de Saint Laurent-Nouan · Diocèse de Blois</p>
+    <p>14 place de l'Église – 41220 Saint-Laurent-Nouan</p>
+  </div>
+</footer>
+
+</body>
+</html>
