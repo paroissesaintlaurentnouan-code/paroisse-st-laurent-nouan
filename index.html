@@ -132,6 +132,13 @@
   .eglises b{display:block;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;line-height:1.2}
   .eglises span{display:block;color:var(--doux);font-size:16px}
 
+  /* Homélie du dimanche */
+  .homelie-carte{border-left:4px solid var(--accent)}
+  .homelie-carte .etiquette{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:0 0 4px}
+  .homelie-carte h3{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:600;line-height:1.2;margin:0 0 4px}
+  .homelie-carte .sous-titre{font-style:italic;color:var(--doux);margin:0 0 12px}
+  .homelie-carte p{margin:0 0 16px}
+
   /* Contact */
   .contact p{margin:0 0 8px}
 
@@ -154,6 +161,7 @@
       <ul>
         <li><a href="#horaires">Horaires du mois</a></li>
         <li><a href="#habituels">En semaine</a></li>
+        <li><a href="#homelie">Homélie du dimanche</a></li>
         <li><a href="#eglises">Nos églises</a></li>
         <li><a href="organigramme.html">Organigramme</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -254,6 +262,23 @@
       </div>
 
       <p class="note">En cas de doute sur un horaire, contactez la paroisse au 02 54 87 70 17.</p>
+    </div>
+  </section>
+
+  <!-- ===================== HOMÉLIE DU DIMANCHE (à changer chaque semaine) =====================
+       Pour une nouvelle homélie : ajoutez le fichier de la nouvelle homélie (ex. homelie-2026-12-13.html),
+       puis changez ci-dessous la date, le titre, le sous-titre, l'extrait et le lien (href). -->
+  <section id="homelie">
+    <div class="conteneur">
+      <h2>Homélie du dimanche</h2>
+      <p class="chapeau">Pour relire et méditer la parole entendue à la messe.</p>
+      <div class="carte homelie-carte">
+        <p class="etiquette">Dimanche 6 décembre 2026</p>
+        <h3>2e dimanche de l'Avent</h3>
+        <p class="sous-titre">Jean le Baptiste, la voix qui console</p>
+        <p>« Consolez, consolez mon peuple. » Jésus ne vient pas nous accuser : il vient nous consoler. Il vient comme un enfant, et c'est un enfant qui nous conduira.</p>
+        <a class="bouton plein" href="homelie-2026-12-06.html">Lire l'homélie</a>
+      </div>
     </div>
   </section>
 
