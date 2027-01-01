@@ -60,7 +60,10 @@
   nav ul::-webkit-scrollbar{display:none}
   nav a{display:block;white-space:nowrap;padding:12px 14px;text-decoration:none;font-weight:600;font-size:16px;color:#fff}
   nav a:hover{background:var(--accent-fonce);color:#fff}
-  @media (max-width:800px){nav ul{justify-content:flex-start}}
+  nav li.don{position:sticky;right:0;background:var(--accent);padding:6px 12px 6px 6px}
+  nav li.don a{padding:6px 14px;border-radius:6px;background:#fff;color:var(--accent)}
+  nav li.don a:hover{background:var(--accent-clair);color:var(--accent-fonce)}
+  @media (max-width:900px){nav ul{justify-content:flex-start;padding-right:0}}
   section{scroll-margin-top:56px}
 
   /* Accès rapide */
@@ -192,6 +195,7 @@
     <li><a href="#eglises">Nos églises</a></li>
     <li><a href="organigramme.html">Organigramme</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li class="don"><a href="https://www.catholique-blois.net/don-en-ligne/" target="_blank" rel="noopener">Faire un don</a></li>
   </ul>
 </nav>
 
@@ -212,6 +216,12 @@
       <a href="#eglises"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7A2E3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M10 4h4M6 21V11l6-5 6 5v10M4 21h16M10 21v-5h4v5"/></svg><b>Nos églises</b><small>Les six clochers du secteur</small></a>
       <a href="organigramme.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7A2E3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12M5 16.5V12h14v4.5"/></svg><b>Organigramme</b><small>Qui fait quoi dans la paroisse</small></a>
       <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7A2E3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><b>Contact</b><small>Baptême, mariage, obsèques…</small></a>
+    </div>
+    <div class="carte" id="don" style="max-width:880px;margin:24px auto 0;scroll-margin-top:70px">
+      <h2 style="margin-top:0">Faire un don</h2>
+      <p>Le Denier de l'Église fait vivre le diocèse de Blois et les prêtres au service de nos paroisses.</p>
+      <p>Sur le formulaire, choisissez la paroisse <b>Saint Laurent Nouan</b>.</p>
+      <a class="bouton plein" href="https://www.catholique-blois.net/don-en-ligne/" target="_blank" rel="noopener">Faire un don en ligne</a>
     </div>
   </div>
 
